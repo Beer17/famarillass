@@ -6,31 +6,60 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="DATOS/css/style.css">
     <link rel="icon" href="DATOS/img/flowers.png" type="image/x-icon">
-    <title>FLORES</title>
+    <title>Para Val | Flores Amarillas</title>
 </head>
 <body>
-    <div class="greetings">
+    <!-- Pantalla 0: Pantalla negra inicial con dedicatoria -->
+    <section id="intro-screen" class="intro-screen" aria-label="Mensaje inicial para Val">
+        <div class="intro-content">
+            <!-- EDITA AQUÍ: Texto inicial para Val -->
+            <p class="intro-text">
+                Val, antes de que veas lo que viene, quiero que sepas qué eres para mí: eres esa calma bonita que llega sin avisar, la luz que acomoda mis días pesados y el lugar al que siempre me dan ganas de volver. Hay algo en tu forma de ser —esa chiapaneca hermosa que me desarma con una sonrisa— que volvió todo más simple y más real.
+            </p>
+            <p class="intro-text intro-text--second">
+                Lo que te quiero preguntar no cabe en un mensaje normal, así que te lo dejé escondido en señales…
+            </p>
+            <button id="continue-btn" class="cta-btn cta-btn--subtle" type="button">
+                Continuar ✨
+            </button>
+        </div>
+    </section>
 
-        <span>H</span>
-        <span>O</span>
-        <span>L</span>
-        <span>A</span>
-    </div>
-    <div class="greetings">
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
-    </div>
-    <div class="description">
-        <span>SON PARA TI <3</span>
-    </div>
-    <div class="button">
-        <button>
-            <a href="DATOS/FLORES.html">CLICK PLEASE</a>
-        </button>
-    </div>
+    <!-- Pantalla 1: Saludo animado dirigido a Val -->
+    <main id="welcome-screen" class="welcome-card" hidden>
+        <h1 class="greetings" aria-label="Hola, Val">
+            <span class="word">
+                <span>H</span><span>O</span><span>L</span><span>A</span><span>,</span>
+            </span>
+            <span class="word">
+                <span>V</span><span>A</span><span>L</span>
+            </span>
+        </h1>
+
+        <p class="subtitle">para la chiapaneca hermosa 💛</p>
+
+        <div class="button">
+            <a href="DATOS/FLORES.html?music=1" class="cta-btn">
+                Ver tus flores ✨
+            </a>
+        </div>
+    </main>
+
+    <script>
+        const introScreen = document.getElementById("intro-screen");
+        const welcomeScreen = document.getElementById("welcome-screen");
+        const continueBtn = document.getElementById("continue-btn");
+
+        if (continueBtn && introScreen && welcomeScreen) {
+            continueBtn.addEventListener("click", () => {
+                introScreen.classList.add("is-leaving");
+                setTimeout(() => {
+                    introScreen.hidden = true;
+                    welcomeScreen.hidden = false;
+                    welcomeScreen.classList.add("is-entering");
+                }, 400);
+            });
+        }
+    </script>
 </body>
 </html>

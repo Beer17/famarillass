@@ -1,18 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/main.css">
     <link rel="icon" href="img/flowers.png" type="image/x-icon">
-    <title>FLORES</title>
+    <title>Para Val | ¿Quieres ser mi novia?</title>
 </head>
 
 <body class="container">
-    <audio src="/DATOS/img/Floricienta.mp3" autoplay loop>
-    Tu navegador no soporta el elemento de audio.
+    <!-- Ruta relativa y sin autoplay forzado; se controla desde main.js -->
+    <audio id="bg-music" src="img/Floricienta.mp3" loop preload="auto">
+      Tu navegador no soporta el elemento de audio.
     </audio>
+
+    <button id="music-toggle" class="music-toggle" type="button" aria-label="Reproducir o silenciar música">
+      🔇 Música
+    </button>
+
+    <!-- Propuesta en código Morse (el texto se configura fácilmente en DATOS/main.js) -->
+    <section class="proposal-overlay" aria-label="Propuesta especial para Val">
+      <div class="proposal-card">
+        <p class="proposal-eyebrow">Un mensaje secreto para ti, Val</p>
+
+        <div id="morse-display" class="morse-display" aria-label="Mensaje en código Morse"></div>
+
+        <div class="morse-tools">
+          <button id="copy-morse-btn" class="tool-btn" type="button">
+            Copiar Morse
+          </button>
+        </div>
+
+        <div id="proposal-actions" class="proposal-actions">
+          <button id="btn-yes" class="btn-yes" type="button">Sí, acepto 💛</button>
+          <button id="btn-think" class="btn-think" type="button">Déjame pensarlo</button>
+        </div>
+
+        <!-- EDITA AQUÍ: Mensaje que aparece cuando Val presiona "Sí, acepto" -->
+        <p id="accepted-message" class="accepted-message" hidden>
+          ¡Sabía que dirías que sí, Val! Gracias por iluminar mi vida, mi chiapaneca hermosa 💛✨
+        </p>
+      </div>
+    </section>
+
+    <div id="extra-sparkles" class="extra-sparkles" aria-hidden="true"></div>
+
     <div class="night"></div>
     <div class="flowers">
       <div class="flower flower--1">
