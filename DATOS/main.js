@@ -77,48 +77,6 @@ function initMorseProposal() {
   }
 }
 
-function initAudioControl() {
-  const audio = document.getElementById("bg-music");
-  const toggleBtn = document.getElementById("music-toggle");
-  if (!audio || !toggleBtn) return;
-
-  const updateButton = () => {
-    const playing = !audio.paused && !audio.muted;
-    toggleBtn.textContent = playing ? "🔊 Pausar" : "🔇 Música";
-  };
-
-  const tryPlay = () => {
-    audio.muted = false;
-    const playPromise = audio.play();
-    if (playPromise && typeof playPromise.then === "function") {
-      playPromise.then(updateButton).catch(updateButton);
-    } else {
-      updateButton();
-    }
-  };
-
-  // Si viene del botón de bienvenida (?music=1), intenta reproducir de forma segura
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("music") === "1") {
-    tryPlay();
-  }
-
-  toggleBtn.addEventListener("click", () => {
-    if (audio.paused) {
-      tryPlay();
-    } else {
-      audio.pause();
-      updateButton();
-    }
-  });
-
-  audio.addEventListener("play", updateButton);
-  audio.addEventListener("pause", updateButton);
-  updateButton();
-
-  return { tryPlay };
-}
-
 function spawnSparkles(count = 42) {
   const container = document.getElementById("extra-sparkles");
   if (!container) return;
@@ -143,7 +101,7 @@ function spawnSparkles(count = 42) {
   }
 }
 
-function initActions(audioCtrl) {
+function initActions() {
   const btnYes = document.getElementById("btn-yes");
   const btnThink = document.getElementById("btn-think");
   const actionsWrap = document.getElementById("proposal-actions");
@@ -155,9 +113,6 @@ function initActions(audioCtrl) {
       if (btnThink) btnThink.style.display = "none";
       btnYes.textContent = "¡SÍ! 💛✨";
       spawnSparkles(55);
-      if (audioCtrl && typeof audioCtrl.tryPlay === "function") {
-        audioCtrl.tryPlay();
-      }
     });
   }
 
@@ -191,6 +146,5 @@ function initActions(audioCtrl) {
 document.addEventListener("DOMContentLoaded", () => {
   document.body.classList.remove("container");
   initMorseProposal();
-  const audioCtrl = initAudioControl();
-  initActions(audioCtrl);
+  initActions();
 });
